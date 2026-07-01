@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <title>Document Q&A</title>
+</head>
+<body>
+
+  <h2>Document Question Answering</h2>
+  <p>Upload a <b>.txt</b> or <b>.pdf</b> file, then ask questions about it.</p>
+
+  <!-- Step 1: Upload a document -->
+  <h3>Step 1 — Upload a Document</h3>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".txt,.pdf">
+    <br><br>
+    <button type="submit">Upload</button>
+  </form>
+
+  <!-- Show filename and chunk count after upload -->
+  {% if filename %}
+  <p>Loaded: <b>{{ filename }}</b> &mdash; split into <b>{{ chunk_count }} chunks</b></p>
+  {% endif %}
+
+  <hr>
+
+  <!-- Step 2: Ask a question -->
+  <h3>Step 2 — Ask a Question</h3>
+  <form action="/ask" method="post">
+    <textarea name="question" rows="3" cols="60">{{ question }}</textarea>
+    <br><br>
+    <button type="submit">Ask</button>
+  </form>
+
+  <!-- Show the answer -->
+  {% if answer %}
+  <hr>
+  <h3>Answer:</h3>
+  <pre>{{ answer }}</pre>
+  {% endif %}
+
+</body>
+</html>

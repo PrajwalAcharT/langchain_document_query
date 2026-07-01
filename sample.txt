@@ -1,0 +1,21 @@
+LangChain is a framework for developing applications powered by large language models (LLMs). It provides a standard interface for chains, agents, and memory, making it easy to build complex AI-powered applications without writing low-level API calls.
+
+The core concept of LangChain is the chain — a sequence of components that process input and produce output. A simple chain consists of a prompt template, a language model, and an output parser. More complex chains can include document retrievers, vector stores, and custom tools.
+
+Prompt templates are one of the most important features of LangChain. They allow developers to create reusable message structures with placeholders that get filled in at runtime. For example, a customer support template might have a system role defining the assistant behavior and a human message placeholder for the customer question.
+
+LangChain supports many different language model providers including OpenAI, Anthropic, Google, Groq, and many others. Switching between providers requires only a single line change thanks to the unified interface provided by the framework. This is one of the biggest advantages of using LangChain over calling provider APIs directly.
+
+The output parser is another key component. When you call a language model, it returns a complex object with metadata, token counts, and other information. The output parser extracts just the text content, converting the AI response into a plain Python string that can be used anywhere in your code.
+
+LCEL stands for LangChain Expression Language. It is the modern way to build chains using the pipe operator. A typical chain looks like this: chain equals prompt pipe model pipe parser. When you call chain.invoke, the input flows through each component in sequence — just like an assembly line in a factory.
+
+Document loaders are used to load text from various sources such as text files, PDFs, websites, databases, and APIs. Each loader returns a list of Document objects. A Document object has two key fields: page_content which contains the actual text, and metadata which contains information about the source such as the file name and page number.
+
+Text splitters divide large documents into smaller chunks that fit within the model context window. The RecursiveCharacterTextSplitter is the most commonly used splitter. It tries to split on natural boundaries like paragraphs and sentences. The chunk_size parameter controls the maximum size of each chunk, and chunk_overlap ensures some text is repeated between consecutive chunks to preserve context at boundaries.
+
+Retrieval-Augmented Generation, also called RAG, is the technique that combines document retrieval with language model generation. Instead of sending the entire document to the AI, RAG first finds the most relevant chunks using semantic search, then sends only those relevant chunks as context. This solves the token limit problem and also improves accuracy by focusing the model on the most relevant information.
+
+Memory in LangChain refers to the ability to persist information between calls. The simplest form of memory is keeping a list of past messages and sending them with every new request. This is how ChatGPT and similar chatbots maintain conversation context across multiple turns of a conversation.
+
+Agents in LangChain are AI systems that can decide which actions to take. Unlike a fixed chain where the steps are predetermined, an agent uses the language model to choose which tools to call and in what order. Tools can include web search, code execution, database queries, and any custom function you define.
